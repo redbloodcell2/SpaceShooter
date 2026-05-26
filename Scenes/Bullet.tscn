@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c0pmpn3i4eeyr"]
+
+[ext_resource type="Script" uid="uid://cauni4iriccxv" path="res://Scripts/BulletMovement.cs" id="1_14k46"]
+[ext_resource type="Texture2D" uid="uid://cfrliryjgggol" path="res://kenney_space-shooter-redux/PNG/Lasers/laserBlue02.png" id="1_vlxeq"]
+
+[node name="Bullet" type="Area2D" unique_id=316657487]
+script = ExtResource("1_14k46")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=882236173]
+texture = ExtResource("1_vlxeq")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1736141684]
+polygon = PackedVector2Array(-3, -19, 2, -19, 7, -15, 7, 15, 3, 19, -3, 19, -7, 16, -7, -14)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=247784852]
+rect = Rect2(-7, -19, 14, 38)

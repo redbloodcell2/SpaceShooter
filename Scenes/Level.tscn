@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://cbyp1xwa5d3e1"]
+
+[ext_resource type="Script" uid="uid://cmdvhxb0ctsi7" path="res://Scripts/LevelManagement.cs" id="1_or7tv"]
+[ext_resource type="PackedScene" uid="uid://wps0hpecyxnr" path="res://Scenes/Player.tscn" id="2_8rbpu"]
+[ext_resource type="Texture2D" uid="uid://st38wm5cksg1" path="res://kenney_space-shooter-redux/Backgrounds/purple.png" id="3_8rbpu"]
+[ext_resource type="FontFile" uid="uid://cjvt126fysntd" path="res://kenney_space-shooter-redux/Bonus/kenvector_future_thin.ttf" id="4_5rrr5"]
+[ext_resource type="Script" uid="uid://brbc7clojydv7" path="res://Scripts/MeteorSpawnTimer.cs" id="4_fuudy"]
+[ext_resource type="PackedScene" uid="uid://bje4qbpt1i8yq" path="res://Scenes/GameOver.tscn" id="4_xylue"]
+[ext_resource type="Texture2D" uid="uid://dv57xyqb0ivje" path="res://kenney_space-shooter-redux/PNG/UI/playerLife1_red.png" id="5_5rrr5"]
+[ext_resource type="Texture2D" uid="uid://boodxs5v6v3px" path="res://kenney_space-shooter-redux/PNG/UI/numeralX.png" id="6_or7tv"]
+[ext_resource type="Texture2D" uid="uid://cb506wknwbt8t" path="res://kenney_space-shooter-redux/PNG/UI/numeral4.png" id="7_5rrr5"]
+[ext_resource type="PackedScene" uid="uid://cwjy58wmh1m80" path="res://Scenes/PauseScreen.tscn" id="9_133si"]
+[ext_resource type="Texture2D" uid="uid://ck1mu881dsqn2" path="res://kenney_space-shooter-redux/PNG/Effects/fire.png" id="9_b10nm"]
+[ext_resource type="Texture2D" uid="uid://106byplarkki" path="res://kenney_space-shooter-redux/PNG/Effects/fire_full.png" id="10_fhlu0"]
+[ext_resource type="Texture2D" uid="uid://b0ftrs6wpmfkr" path="res://kenney_space-shooter-redux/PNG/Parts/beam0.png" id="11_fhlu0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fuudy"]
+size = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_or7tv"]
+font = ExtResource("4_5rrr5")
+font_size = 70
+
+[sub_resource type="LabelSettings" id="LabelSettings_bktio"]
+font = ExtResource("4_5rrr5")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_fhlu0"]
+font = ExtResource("4_5rrr5")
+font_size = 35
+
+[node name="Level" type="Node2D" unique_id=83978036]
+script = ExtResource("1_or7tv")
+
+[node name="ParallaxBackground" type="Parallax2D" parent="." unique_id=481180269]
+repeat_size = Vector2(0, 1080)
+autoscroll = Vector2(0, 120)
+
+[node name="Background" type="Sprite2D" parent="ParallaxBackground" unique_id=1000514523]
+texture_repeat = 2
+texture = ExtResource("3_8rbpu")
+centered = false
+region_enabled = true
+region_rect = Rect2(1, 1, 1920, 1080)
+
+[node name="Arena" type="Node2D" parent="." unique_id=1180829682]
+
+[node name="TopWall" type="StaticBody2D" parent="Arena" unique_id=2016710002]
+position = Vector2(960, 0)
+scale = Vector2(1920, 20)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/TopWall" unique_id=2062346807]
+shape = SubResource("RectangleShape2D_fuudy")
+
+[node name="BottomWall" type="StaticBody2D" parent="Arena" unique_id=2090268531]
+position = Vector2(960, 1080)
+scale = Vector2(1920, 20)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/BottomWall" unique_id=1890358059]
+shape = SubResource("RectangleShape2D_fuudy")
+
+[node name="LeftWall" type="StaticBody2D" parent="Arena" unique_id=813700596]
+position = Vector2(0, 540)
+scale = Vector2(20, 1080)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/LeftWall" unique_id=2088559179]
+shape = SubResource("RectangleShape2D_fuudy")
+
+[node name="RightWall" type="StaticBody2D" parent="Arena" unique_id=2099748492]
+position = Vector2(1920, 540)
+scale = Vector2(20, 1080)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/RightWall" unique_id=1866555544]
+shape = SubResource("RectangleShape2D_fuudy")
+
+[node name="Player" parent="." unique_id=124423493 instance=ExtResource("2_8rbpu")]
+position = Vector2(928, 786)
+collision_layer = 3
+collision_mask = 3
+
+[node name="MeteorSpawn" type="Timer" parent="." unique_id=543948505]
+wait_time = 0.15
+autostart = true
+script = ExtResource("4_fuudy")
+
+[node name="OverlayUI" type="CanvasLayer" parent="." unique_id=233472805]
+
+[node name="Score" type="Label" parent="OverlayUI" unique_id=2145438869]
+offset_left = 40.0
+offset_top = 20.0
+offset_right = 329.0
+offset_bottom = 100.0
+text = "Score: "
+label_settings = SubResource("LabelSettings_or7tv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerLifeIcon" type="TextureRect" parent="OverlayUI" unique_id=516979472]
+offset_left = 66.0
+offset_top = 140.0
+offset_right = 126.0
+offset_bottom = 180.0
+texture = ExtResource("5_5rrr5")
+stretch_mode = 5
+
+[node name="XTexture" type="TextureRect" parent="OverlayUI" unique_id=1441061421]
+offset_left = 126.0
+offset_top = 140.0
+offset_right = 186.0
+offset_bottom = 180.0
+texture = ExtResource("6_or7tv")
+stretch_mode = 5
+
+[node name="HealthDigit" type="TextureRect" parent="OverlayUI" unique_id=306168971]
+offset_left = 176.0
+offset_top = 110.0
+offset_right = 276.0
+offset_bottom = 190.0
+texture = ExtResource("7_5rrr5")
+stretch_mode = 5
+
+[node name="AfterburnIndicator" type="TextureProgressBar" parent="OverlayUI" unique_id=368679476]
+offset_left = 1870.0
+offset_top = 383.0
+offset_right = 1910.0
+offset_bottom = 683.0
+rotation = 3.1415927
+fill_mode = 3
+texture_under = ExtResource("9_b10nm")
+texture_progress = ExtResource("10_fhlu0")
+
+[node name="TextureRect" type="TextureRect" parent="OverlayUI" unique_id=1718702298]
+offset_left = 1870.0
+offset_top = 41.0
+offset_right = 1913.0
+offset_bottom = 81.0
+rotation = 1.5707964
+texture = ExtResource("11_fhlu0")
+
+[node name="Distance" type="Label" parent="OverlayUI" unique_id=1825498246]
+offset_left = 40.0
+offset_top = 235.0
+offset_right = 310.0
+offset_bottom = 275.0
+text = "Distance: "
+label_settings = SubResource("LabelSettings_bktio")
+
+[node name="AFTBRN" type="Label" parent="OverlayUI" unique_id=1513593253]
+offset_left = 1661.0
+offset_top = 41.0
+offset_right = 1805.0
+offset_bottom = 83.0
+text = "AFTBRN"
+label_settings = SubResource("LabelSettings_fhlu0")
+
+[node name="PauseOverlay" type="CanvasLayer" parent="." unique_id=204652522]
+
+[node name="PauseScreen" parent="PauseOverlay" unique_id=2110982291 instance=ExtResource("9_133si")]
+visible = false
+
+[node name="DeathOverlay" type="CanvasLayer" parent="." unique_id=1655646057]
+process_mode = 3
+
+[node name="GameOver" parent="DeathOverlay" unique_id=1829901618 instance=ExtResource("4_xylue")]

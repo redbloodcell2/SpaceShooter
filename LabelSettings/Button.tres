@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bqsm8r46kbare"]
+
+[ext_resource type="FontFile" uid="uid://cjvt126fysntd" path="res://kenney_space-shooter-redux/Bonus/kenvector_future_thin.ttf" id="1_uqjxb"]
+
+[resource]
+font = ExtResource("1_uqjxb")
+font_size = 88
+font_color = Color(1, 0, 0.22352941, 1)

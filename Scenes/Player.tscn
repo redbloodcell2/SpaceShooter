@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://wps0hpecyxnr"]
+
+[ext_resource type="Script" uid="uid://ce6ipbbqgxrsv" path="res://Scripts/Player.cs" id="1_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://n1ola0muwg0b" path="res://kenney_space-shooter-redux/PNG/playerShip1_red.png" id="1_rpqav"]
+[ext_resource type="Texture2D" uid="uid://dwrthjbd5ycb" path="res://kenney_space-shooter-redux/PNG/Effects/fire07.png" id="3_5ixxa"]
+[ext_resource type="Texture2D" uid="uid://bdl41d3fc81iv" path="res://kenney_space-shooter-redux/PNG/Effects/fire06.png" id="4_nn08x"]
+[ext_resource type="Texture2D" uid="uid://bqd340ilf5fnr" path="res://kenney_space-shooter-redux/PNG/Effects/fire03.1.png" id="5_52ee3"]
+[ext_resource type="Texture2D" uid="uid://bufhgxcywpslu" path="res://kenney_space-shooter-redux/PNG/Damage/playerShip1_damage1.png" id="6_bhhdu"]
+[ext_resource type="Texture2D" uid="uid://b0xxyoxa0rra2" path="res://kenney_space-shooter-redux/PNG/Damage/playerShip1_damage2.png" id="7_megsn"]
+[ext_resource type="Texture2D" uid="uid://cqxpwh8th1e0v" path="res://kenney_space-shooter-redux/PNG/Damage/playerShip1_damage3.png" id="8_yoq75"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhhdu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_5ixxa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_nn08x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_52ee3")
+}],
+"loop": true,
+"name": &"thrusters",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ksbbd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_yoq75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_megsn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bhhdu")
+}],
+"loop": false,
+"name": &"default",
+"speed": 0.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=2121328895]
+script = ExtResource("1_kyqiw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=500273348]
+texture = ExtResource("1_rpqav")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=888252347]
+visible = false
+polygon = PackedVector2Array(9, -38, 12, -12, 36, 2, 41, -1, 44, -6, 49, -6, 47, 24, 42, 24, 42, 20, 36, 23, 14, 28, 8, 38, -7, 38, -13, 28, -36, 24, -41, 21, -42, 25, -46, 25, -50, -6, -44, -6, -41, 0, -36, 2, -12, -12, -9, -38)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=2104959670]
+position = Vector2(0, -36)
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1896051844]
+wait_time = 0.2
+
+[node name="HitBox" type="Area2D" parent="." unique_id=781785240]
+visible = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HitBox" unique_id=907204801]
+polygon = PackedVector2Array(9, -39, 13, -13, 35, 0, 40, -1, 44, -7, 51, -7, 47, 25, 42, 25, 42, 22, 37, 25, 15, 29, 8, 39, -7, 39, -14, 29, -37, 25, -40, 22, -42, 26, -46, 26, -51, -6, -44, -7, -40, -1, -36, 1, -13, -13, -10, -39)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1320956703]
+position = Vector2(0, 63.46)
+scale = Vector2(1.63, 1.63)
+sprite_frames = SubResource("SpriteFrames_bhhdu")
+animation = &"thrusters"
+frame_progress = 0.752273
+
+[node name="DamageSprite" type="AnimatedSprite2D" parent="." unique_id=494290257]
+sprite_frames = SubResource("SpriteFrames_ksbbd")
+
+[node name="Iframes" type="Timer" parent="." unique_id=85188361]
+wait_time = 0.6

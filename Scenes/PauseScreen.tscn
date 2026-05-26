@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://cwjy58wmh1m80"]
+
+[ext_resource type="Script" uid="uid://b8ujjr2m1q17x" path="res://Scripts/PauseScreen.cs" id="1_ro3cd"]
+[ext_resource type="LabelSettings" uid="uid://bqsm8r46kbare" path="res://LabelSettings/Button.tres" id="2_vwoe1"]
+[ext_resource type="Texture2D" uid="uid://bvn21ytxnd5gl" path="res://kenney_space-shooter-redux/PNG/UI/buttonBlue.png" id="3_j0qf3"]
+[ext_resource type="Script" uid="uid://cn85d7wifubpk" path="res://Scripts/MenuButton.cs" id="4_pligp"]
+
+[node name="PauseScreen" type="Control" unique_id=2110982291]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_ro3cd")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=450080277]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 0.49803922)
+
+[node name="Label" type="Label" parent="." unique_id=1626510317]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+text = "Paused
+
+
+"
+label_settings = ExtResource("2_vwoe1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Continue" type="TextureButton" parent="." unique_id=1984857779]
+layout_mode = 0
+offset_left = 690.0
+offset_top = 470.0
+offset_right = 1189.999
+offset_bottom = 570.0
+texture_normal = ExtResource("3_j0qf3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_pligp")
+
+[node name="Label" type="Label" parent="Continue" unique_id=1667043234]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 100.0
+text = "Continue"
+label_settings = ExtResource("2_vwoe1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Retry" type="TextureButton" parent="." unique_id=340152368]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 600.0
+offset_right = 1139.9995
+offset_bottom = 700.00006
+texture_normal = ExtResource("3_j0qf3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_pligp")
+
+[node name="Label" type="Label" parent="Retry" unique_id=1472058624]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 100.0
+text = "Retry"
+label_settings = ExtResource("2_vwoe1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="TextureButton" parent="." unique_id=1254567913]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 730.0
+offset_right = 1139.9995
+offset_bottom = 830.0
+texture_normal = ExtResource("3_j0qf3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_pligp")
+
+[node name="Label" type="Label" parent="Quit" unique_id=255996378]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 100.0
+text = "Quit"
+label_settings = ExtResource("2_vwoe1")
+horizontal_alignment = 1
+vertical_alignment = 1

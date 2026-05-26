@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dn0lvk2p16nn"]
+
+[ext_resource type="Script" uid="uid://cro4b72ctn1fr" path="res://Scripts/MeteorMovement.cs" id="1_xgh27"]
+[ext_resource type="Texture2D" uid="uid://bwm07n0f71ykw" path="res://kenney_space-shooter-redux/PNG/Meteors/meteorBrown_big4.png" id="2_6gwra"]
+[ext_resource type="Texture2D" uid="uid://cxuvbt10t28p6" path="res://kenney_space-shooter-redux/PNG/Effects/explosion1.png" id="3_u5xxg"]
+[ext_resource type="Texture2D" uid="uid://vdr8g5p4ug34" path="res://kenney_space-shooter-redux/PNG/Effects/explosion2.png" id="4_1yrfe"]
+[ext_resource type="Texture2D" uid="uid://cydahcigdrm2x" path="res://kenney_space-shooter-redux/PNG/Effects/explosion3.png" id="5_5maab"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fdert"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_u5xxg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1yrfe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5maab")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 7.0
+}]
+
+[node name="TinyMeteorBrown2" type="RigidBody2D" unique_id=1847196507]
+gravity_scale = 0.0
+script = ExtResource("1_xgh27")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=734982020]
+scale = Vector2(2, 2)
+texture = ExtResource("2_6gwra")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1149837639]
+scale = Vector2(6, 6)
+polygon = PackedVector2Array(-12, -11.333334, 5.666667, -16, 16.5, -4, 10.333334, 14.166667, -6.3333335, 16, -16.5, 3.3333335)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=315497842]
+visible = false
+rect = Rect2(-99, -97, 198, 193)
+
+[node name="Explosion" type="AnimatedSprite2D" parent="." unique_id=1379596705]
+visible = false
+scale = Vector2(1.75, 1.75)
+sprite_frames = SubResource("SpriteFrames_fdert")
+animation = &"explosion"
+frame = 2
+frame_progress = 1.0
