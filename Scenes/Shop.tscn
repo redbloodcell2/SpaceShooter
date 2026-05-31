@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://dgytnrptoqh6y"]
+
+[ext_resource type="Script" uid="uid://csx3v2e37ws8y" path="res://Scripts/Shop.cs" id="1_i4qx4"]
+[ext_resource type="LabelSettings" uid="uid://bqsm8r46kbare" path="res://LabelSettings/Button.tres" id="1_kjfcx"]
+[ext_resource type="Texture2D" uid="uid://cacbb55qshglq" path="res://kenney_space-shooter-redux/PNG/UI/buttonRed.png" id="2_iidq5"]
+[ext_resource type="FontFile" uid="uid://cjvt126fysntd" path="res://kenney_space-shooter-redux/Bonus/kenvector_future_thin.ttf" id="3_lagin"]
+[ext_resource type="Script" uid="uid://cn85d7wifubpk" path="res://Scripts/MenuButton.cs" id="4_e5ji4"]
+[ext_resource type="Texture2D" uid="uid://bvn21ytxnd5gl" path="res://kenney_space-shooter-redux/PNG/UI/buttonBlue.png" id="6_wndna"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_i4qx4"]
+font = ExtResource("3_lagin")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_ckylj"]
+font = ExtResource("3_lagin")
+font_size = 60
+font_color = Color(1, 0, 0.22352941, 1)
+
+[node name="Shop" type="Control" unique_id=906116803]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i4qx4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1048617640]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 0.49803922)
+
+[node name="Label" type="Label" parent="." unique_id=1535669107]
+layout_mode = 0
+offset_left = 835.5
+offset_top = 73.0
+offset_right = 1084.5
+offset_bottom = 172.0
+text = "Shop"
+label_settings = ExtResource("1_kjfcx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Maneuver" type="TextureButton" parent="." unique_id=78002578]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 300.0
+offset_right = 522.0
+offset_bottom = 500.0
+texture_normal = ExtResource("2_iidq5")
+stretch_mode = 0
+script = ExtResource("4_e5ji4")
+
+[node name="Label" type="Label" parent="Maneuver" unique_id=1367081090]
+layout_mode = 0
+offset_left = -97.0
+offset_top = 220.0
+offset_right = 297.0
+offset_bottom = 265.0
+text = "Maneuverablitiy"
+label_settings = SubResource("LabelSettings_i4qx4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gun" type="TextureButton" parent="." unique_id=1828838047]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 300.0
+offset_right = 1060.0
+offset_bottom = 500.0
+texture_normal = ExtResource("2_iidq5")
+stretch_mode = 0
+script = ExtResource("4_e5ji4")
+
+[node name="Label" type="Label" parent="Gun" unique_id=387661852]
+layout_mode = 0
+offset_left = -92.0
+offset_top = 214.0
+offset_right = 314.0
+offset_bottom = 307.0
+text = "Gun Fire Rate And
+Bullet Speed"
+label_settings = SubResource("LabelSettings_i4qx4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Health" type="TextureButton" parent="." unique_id=990780695]
+layout_mode = 0
+offset_left = 1420.0
+offset_top = 300.0
+offset_right = 1642.0
+offset_bottom = 500.0
+texture_normal = ExtResource("2_iidq5")
+stretch_mode = 0
+script = ExtResource("4_e5ji4")
+
+[node name="Label" type="Label" parent="Health" unique_id=2104456800]
+layout_mode = 0
+offset_left = -77.0
+offset_top = 220.0
+offset_right = 296.0
+offset_bottom = 313.0
+text = "Health Upgrade
+(max 9)"
+label_settings = SubResource("LabelSettings_i4qx4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AftbrnMax" type="TextureButton" parent="." unique_id=1285123266]
+layout_mode = 0
+offset_left = 573.333
+offset_top = 700.0
+offset_right = 773.333
+offset_bottom = 900.0
+texture_normal = ExtResource("2_iidq5")
+stretch_mode = 0
+script = ExtResource("4_e5ji4")
+
+[node name="Label" type="Label" parent="AftbrnMax" unique_id=749478432]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 220.0
+offset_right = 286.0
+offset_bottom = 265.0
+text = "Afterburn Max"
+label_settings = SubResource("LabelSettings_i4qx4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AftbrnRateEff" type="TextureButton" parent="." unique_id=105100666]
+layout_mode = 0
+offset_left = 1146.667
+offset_top = 700.0
+offset_right = 1346.667
+offset_bottom = 900.0
+texture_normal = ExtResource("2_iidq5")
+stretch_mode = 0
+script = ExtResource("4_e5ji4")
+
+[node name="Label" type="Label" parent="AftbrnRateEff" unique_id=2001965087]
+layout_mode = 0
+offset_left = -73.0
+offset_top = 220.0
+offset_right = 295.0
+offset_bottom = 313.0
+text = "Afterburn Rate
+and Efficiency"
+label_settings = SubResource("LabelSettings_i4qx4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Okay" type="TextureButton" parent="." unique_id=1565309287]
+layout_mode = 0
+offset_left = 1568.0
+offset_top = 941.0
+offset_right = 1868.0
+offset_bottom = 1016.0
+texture_normal = ExtResource("6_wndna")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_e5ji4")
+
+[node name="Label" type="Label" parent="Okay" unique_id=1928371010]
+layout_mode = 0
+offset_top = -8.0
+offset_right = 300.0
+offset_bottom = 73.0
+text = "Okay→"
+label_settings = SubResource("LabelSettings_ckylj")
+horizontal_alignment = 1
+vertical_alignment = 1

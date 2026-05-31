@@ -5,13 +5,14 @@ public partial class BulletMovement : Area2D
 {
     public Player player;
     VisibleOnScreenNotifier2D onscreen;
-    float bulletspeed=1000f;
+    public float bulletSpeed;
     
     public override void _Ready()
     {
+        bulletSpeed=player.bulletSpeed;
         onscreen=GetNode<VisibleOnScreenNotifier2D>("VisibleOnScreenNotifier2D");
         onscreen.ScreenExited += ScreenExited;
-        this.BodyEntered+=OnMeteorHit;
+        BodyEntered+=OnMeteorHit;
     }
     public override void _PhysicsProcess(double delta)
     {
@@ -19,7 +20,7 @@ public partial class BulletMovement : Area2D
 		{
 			return;
 		}
-        Position += new Vector2(0,-1)*bulletspeed*(float)delta;
+        Position += new Vector2(0,-1)*bulletSpeed*(float)delta;
     }
 
     private void ScreenExited()

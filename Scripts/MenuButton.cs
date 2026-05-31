@@ -8,6 +8,7 @@ public partial class MenuButton : TextureButton
         MouseExited += OnExit;
         ButtonDown += OnPress;
         ButtonUp += OnRelease;
+
     }
 
     protected virtual void OnHover()
@@ -22,11 +23,15 @@ public partial class MenuButton : TextureButton
 
     protected virtual void OnPress()
     {
-        Modulate = new Color(0.9f, 0.9f, 0.9f);
+        Modulate = new Color(0.6f, 0.6f, 0.6f);
     }
 
     protected virtual void OnRelease()
     {
         Modulate = new Color(1.15f, 1.15f, 1.15f);
+    }
+    protected virtual void OnDisabled()
+    {
+        
     }
 }

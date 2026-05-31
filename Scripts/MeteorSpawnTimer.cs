@@ -21,7 +21,7 @@ public partial class MeteorSpawnTimer : Godot.Timer
     }
     public override void _Process(double delta)
     {
-        WaitTime=Mathf.Max(0.01,1f/GameManager.Instance.difficulty);
+        WaitTime=Mathf.Max(0.3,150f/GameManager.Instance.shipSpeed);
     }
     private void OnTimeout()
     {

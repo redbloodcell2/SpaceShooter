@@ -22,7 +22,6 @@ public partial class LevelManagement : Node2D
         scoreLabel=GetNode<Label>("OverlayUI/Score");
         gameOver=GetNode<GameOver>("DeathOverlay/GameOver");
 		healthDigit=GetNode<TextureRect>("OverlayUI/HealthDigit");
-        GameManager.Instance.difficulty=1f;
         bg=GetNode<Parallax2D>("ParallaxBackground");
         afterburnBar=GetNode<TextureProgressBar>("OverlayUI/AfterburnIndicator");
         distanceLabel=GetNode<Label>("OverlayUI/Distance");
@@ -38,6 +37,7 @@ public partial class LevelManagement : Node2D
 		{
 			digits[i] = GD.Load<Texture2D>($"res://kenney_space-shooter-redux/PNG/UI/numeral{i}.png");
 		}
+        UpdateHealthUI(GameManager.Instance.maxHealth);
     }
 
     public override void _Process(double delta)

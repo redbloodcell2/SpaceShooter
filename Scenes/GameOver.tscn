@@ -59,53 +59,52 @@ color = Color(0, 0, 0, 0.49803922)
 
 [node name="Label" type="Label" parent="." unique_id=1626510317]
 layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+offset_left = 363.5
+offset_top = 250.0
+offset_right = 1556.5
+offset_bottom = 451.0
 text = "Mission Failed
-Returning Back To Base
-
-
-"
+Returning Back to Base"
 label_settings = ExtResource("5_rdiyk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Okay" type="TextureButton" parent="." unique_id=1984857779]
+[node name="Shop" type="TextureButton" parent="." unique_id=1984857779]
 layout_mode = 0
-offset_left = 740.0
+offset_left = 760.0
 offset_top = 540.245
-offset_right = 1139.9995
+offset_right = 1159.9995
 offset_bottom = 640.245
 texture_normal = ExtResource("2_ktc4i")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("3_uib17")
 
-[node name="Label" type="Label" parent="Okay" unique_id=1667043234]
+[node name="Label" type="Label" parent="Shop" unique_id=1667043234]
 layout_mode = 0
 offset_right = 400.0
 offset_bottom = 100.0
-text = "Okay"
+text = "Shop"
 label_settings = ExtResource("5_rdiyk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Retry" type="TextureButton" parent="." unique_id=340152368]
+[node name="Quit" type="TextureButton" parent="." unique_id=340152368]
 layout_mode = 0
-offset_left = 740.0
+offset_left = 760.0
 offset_top = 700.17
-offset_right = 1139.9995
+offset_right = 1159.9995
 offset_bottom = 800.17
 texture_normal = ExtResource("2_ktc4i")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("3_uib17")
 
-[node name="Label" type="Label" parent="Retry" unique_id=1472058624]
+[node name="Label" type="Label" parent="Quit" unique_id=1472058624]
 layout_mode = 0
 offset_right = 400.0
 offset_bottom = 100.0
-text = "Retry"
+text = "QUIT"
 label_settings = ExtResource("5_rdiyk")
 horizontal_alignment = 1
 vertical_alignment = 1

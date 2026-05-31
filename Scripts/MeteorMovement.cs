@@ -5,7 +5,7 @@ public partial class MeteorMovement : RigidBody2D
 {
     VisibleOnScreenNotifier2D onscreen;
     bool hasenteredscreen= false;
-    float meteorspeed=300f;
+    float meteorSpeed;
     float spawn=GD.RandRange(20,1900);
     public bool isBig=false;
     public int health=3;
@@ -13,21 +13,24 @@ public partial class MeteorMovement : RigidBody2D
 
     public override void _Ready()
     {
+        
 
         AngularVelocity = GD.RandRange(-3, 3);
 
         onscreen=GetNode<VisibleOnScreenNotifier2D>("VisibleOnScreenNotifier2D");
         onscreen.ScreenExited += ScreenExited;
         onscreen.ScreenEntered+= ScreenEntered;
-        this.GlobalPosition=new Vector2(spawn,-50);
+        GlobalPosition=new Vector2(spawn,-50);
     }
     public void Init(bool big)
     {
+        meteorSpeed=GameManager.Instance.shipSpeed;
         isBig=big;
-        float speed=isBig?meteorspeed*0.5f:meteorspeed;
+        float speed = isBig ? meteorSpeed * 0.8f : meteorSpeed * 1.2f;
+        speed = Mathf.Min(speed, isBig ? 1200f : 1600f);
         LinearVelocity = new Vector2(
-            GD.RandRange(-200, 200),
-            speed*GameManager.Instance.difficulty
+            GD.RandRange(-200,200),
+            speed
         );
     }
     public override void _PhysicsProcess(double delta)
@@ -39,7 +42,7 @@ public partial class MeteorMovement : RigidBody2D
         if(hasenteredscreen)
         QueueFree();
     }
-        private void ScreenEntered()
+    private void ScreenEntered()
     {
         hasenteredscreen= true;
     }

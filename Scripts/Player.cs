@@ -9,17 +9,18 @@ public partial class Player : CharacterBody2D
 	Marker2D marker;
 	Area2D hitBox;
 	PackedScene bulletScene = GD.Load<PackedScene>("res://Scenes/Bullet.tscn");
-	const float speed=750.0f;
+	float speed;
+	public float bulletSpeed;
 	public bool invincible=false;
 	public int score=0;
-	int maxHealth=4;
-	int health=4;
+	int maxHealth;
+	int health;
 	public float afterburn=0f;
-    float maxAfterburn=100f;
-	float aftbrnBonus=500f;
-	float afterburnDecreaseRate=0.5f;
-	public float shipSpeed=300f;
-	float baseSpeed=300f;
+    float maxAfterburn;
+	float aftbrnBonus;
+	float afterburnDecreaseRate;
+	public float shipSpeed;
+	float bgSpeed;
 	public float afterburnRatio=0;
 	[Signal] public delegate void PlayerDiedEventHandler(int scr);
 	[Signal] public delegate void HealthChangeEventHandler(int health);
@@ -27,19 +28,30 @@ public partial class Player : CharacterBody2D
 
 	public override void _Ready()
 	{
+		speed=GameManager.Instance.speed;
+		bulletSpeed=GameManager.Instance.bulletSpeed;
+		maxHealth=GameManager.Instance.maxHealth;
+		maxAfterburn=GameManager.Instance.maxAfterburn;
+		aftbrnBonus=GameManager.Instance.aftbrnBonus;
+		afterburnDecreaseRate=GameManager.Instance.afterburnDecreaseRate;
+		shipSpeed=GameManager.Instance.shipSpeed;
+		bgSpeed = GameManager.Instance.bgspeed;
+
+
 		ProcessMode = Node.ProcessModeEnum.Always;
+
 		GetNode<AnimatedSprite2D>("AnimatedSprite2D").Play("thrusters");
 		damageOverlay=GetNode<AnimatedSprite2D>("DamageSprite");
-		
 		shootTimer = GetNode<Godot.Timer>("ShootTimer");
 		marker= GetNode<Marker2D>("Marker2D");
 		hitBox=GetNode<Area2D>("HitBox");
-
 		iframes=GetNode<Godot.Timer>("Iframes");
 
 		shootTimer.Timeout += OnShootTimerTimeout;
 		hitBox.BodyEntered+= OnHitMeteor;
 		iframes.Timeout+=OnIframeTimeout;
+		
+		shootTimer.WaitTime=GameManager.Instance.shootInterval;
 		afterburn=0;
 		afterburnRatio=0;
 		if(GetTree().Paused==true)
@@ -47,14 +59,11 @@ public partial class Player : CharacterBody2D
 			GetTree().Paused=false;
 		}
 		UpdateDamageVisuals();
-
+		health=maxHealth;
 	}
-
-    // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
     {
     }
-	
 	public override void _PhysicsProcess(double delta)
 
 	{
@@ -97,7 +106,8 @@ public partial class Player : CharacterBody2D
 
 		}
 		else shootTimer.Stop();
-		shipSpeed=baseSpeed+aftbrnBonus*afterburnRatio;
+		shipSpeed=bgSpeed+aftbrnBonus*afterburnRatio;
+		GameManager.Instance.shipSpeed = shipSpeed;
 		afterburn = Mathf.Max(0, afterburn - afterburnDecreaseRate * (float)delta);
 		afterburnRatio=afterburn/maxAfterburn;
 		}
@@ -122,15 +132,16 @@ public partial class Player : CharacterBody2D
 	}
 	void UpdateDamageVisuals()
 	{
-		if (health==4)
+		if (health==maxHealth)
 		{
 			damageOverlay.Hide();
 		}
-		else if (health < 4)
+		else if (health < maxHealth)
 		{
 			damageOverlay.Show();
-			if(health<0) damageOverlay.Frame=0;
-			else damageOverlay.Frame=health-1;
+			float ratio=1f-(float)health/maxHealth;
+			int frame=(int)(ratio*3);
+			damageOverlay.Frame=Mathf.Clamp(frame,0,2);
 		}
 		
 	}
@@ -166,4 +177,5 @@ public partial class Player : CharacterBody2D
 		}
 		this.Visible=true;
 	}
+	
 }
